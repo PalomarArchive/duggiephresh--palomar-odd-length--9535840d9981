@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddLength.odd_giuga_card_mod_eight",
+    "OddLength.odd_znam_card_mod_eight",
+    "OddLength.odd_giuga_card_ne_14_22",
+    "OddLength.odd_znam_card_ne_12_20"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

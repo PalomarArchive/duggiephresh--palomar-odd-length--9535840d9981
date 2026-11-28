@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Lengths of all-odd Giuga sequences and all-odd Znám solutions modulo 8"
+  description: >-
+    If every term of a finite set S of natural numbers is odd and Σ 1/x − 1/∏ x = v (a Giuga sequence of value v),
+    then |S| ≡ v + 1 (mod 8). If every term is odd and Σ 1/x + 1/∏ x = 1 (a Znám solution), then |S| ≡ 0 (mod 8).
+    Hence an all-odd Giuga sequence of value 1 cannot have 14 or 22 terms (Borwein–Borwein–Borwein–Girgensohn 1996
+    left length 14 open: "another approach is needed here"), and an all-odd Znám solution cannot have 12 or 20 terms.
+    The proof multiplies Jacobi symbols over all ordered pairs of terms and applies quadratic reciprocity, which fixes
+    the number of terms ≡ 3 (mod 4) modulo 4; the equation modulo 8 then fixes |S|. The same count for the distinct
+    prime factors of one squarefree number was proved earlier by T. B. Hughes (PALOMAR-2026-11-26-000006, Prop. 14)
+    and by N. Mavrotheris (doi:10.5281/zenodo.22085830); this entry generalises it to arbitrary odd terms, which may
+    be composite, as in Giuga sequences.
+    Production: the proof and this Lean formalization were produced by AI agents (Claude, Anthropic) in a project run
+    by Doug Phillips. He set the goals, directed the work and is responsible for this entry, but he did not
+    independently verify the mathematics. Correctness of the stated theorems rests on the kernel checks recorded
+    here. No human mathematician has reviewed the work.
+  authors:
+    - "Doug Phillips"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Doug Phillips"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11A15"]
+
+sources:
+  - title: "Giuga's conjecture on primality"
+    authors:
+      - "D. Borwein"
+      - "J. M. Borwein"
+      - "P. B. Borwein"
+      - "R. Girgensohn"
+    type: "article"
+    location: "American Mathematical Monthly 103 (1996) 40–50"
+    relationship: formalizes
+    note: "Giuga sequences; all-odd sequences satisfy m − v ≡ 1 (mod 4); Problem 3 (odd Giuga sequences); length 14 left open."
+  - title: "On the Diophantine equation 1 = Σ 1/n_i + 1/Π n_i and a class of homologically trivial complex surface singularities"
+    authors:
+      - "L. Brenton"
+      - "R. Hill"
+    type: "article"
+    location: "Pacific Journal of Mathematics 133 (1988) 41–67"
+    relationship: formalizes
+    note: "Prop. 15 case 3 and Application 16(a): an all-odd solution has length ≡ 0 (mod 4) and at least 12 terms."
+  - title: "How Many Prime Factors Could a Counterexample to Giuga's Conjecture Have?"
+    authors:
+      - "T. B. Hughes"
+    type: "other"
+    location: "Palomar registry, PALOMAR-2026-11-26-000006"
+    relationship: related
+    note: "Proposition 14: the same mod 8 count for the prime-factor set of a Giuga counterexample, via quadratic reciprocity."
+  - title: "Characteristic-Vector Congruences for Weak Primary Pseudoperfect and Giuga numbers"
+    authors:
+      - "N. Mavrotheris"
+    type: "other"
+    location: "Zenodo, doi:10.5281/zenodo.22085830 (August 2026)"
+    relationship: related
+    note: "The prime case for odd Giuga numbers and odd weak primary pseudoperfect numbers, by a lattice method."
+
+status:
+  scope: >-
+    All four Challenge statements are proved in full. The equations are stated over ℚ for a Finset ℕ whose elements
+    are all odd. Neither pairwise coprimality nor 1 < x is assumed (coprimality follows from the equation), so the
+    theorems are slightly stronger than the statements for Giuga sequences and Znám solutions in the usual sense.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean 4 v4.36.0 with Mathlib (commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842); Mathlib's Jacobi symbol and
+        quadratic reciprocity; #print axioms. PARI/GP for numerical checks of the residue law.
+      cost:
+        wall_time: "one agent session"
+        spend_usd: "subscription-based"
+        hardware: "local machine (Apple silicon laptop)"
+      prompting_notes: "The human set goals; the agents proposed, ran and checked the mathematics."
+  spend_usd: "subscription-based"
+  notes: "Directed by Doug Phillips. A literature check by a separate agent found the prime-case prior art cited above."
+
+fidelity:
+  divergences: >-
+    Terms equal to 1 are not excluded and pairwise coprimality is not assumed; both only make the statements stronger.
+    "Znám solution" means any solution of Σ 1/x + 1/∏ x = 1, proper or improper.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The informal proof was re-derived by hand by a second agent before formalization. No human mathematical review.
+
+alignment:
+  namespace: "OddLength"
+  statements:
+    - source: "BBBG 1996 (sharpening m − v ≡ 1 mod 4)"
+      lean: "OddLength.odd_giuga_card_mod_eight"
+      module: "Challenge"
+      status: proved
+      note: "All-odd Giuga sequence of value v has length ≡ v + 1 (mod 8)."
+    - source: "Brenton–Hill 1988 (sharpening Prop. 15, case 3)"
+      lean: "OddLength.odd_znam_card_mod_eight"
+      module: "Challenge"
+      status: proved
+      note: "All-odd Znám solution has length ≡ 0 (mod 8)."
+    - source: "BBBG 1996, length 14 for odd Giuga sequences of value 1"
+      lean: "OddLength.odd_giuga_card_ne_14_22"
+      module: "Challenge"
+      status: proved
+      note: "Lengths 14 and 22 are impossible."
+    - source: "Brenton–Hill 1988, Application 16(a)"
+      lean: "OddLength.odd_znam_card_ne_12_20"
+      module: "Challenge"
+      status: proved
+      note: "Lengths 12 and 20 are impossible."
+
+acknowledgements: "Mathlib; the Palomar registry; T. B. Hughes and N. Mavrotheris for the prime case."
